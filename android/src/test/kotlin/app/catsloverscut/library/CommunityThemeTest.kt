@@ -14,7 +14,7 @@ class CommunityThemeTest {
         val sha = "b".repeat(64)
         fun item(name: String, file: String, bytes: Long = 900) =
             """{"kind":"theme","name":"$name","title":"$name","creator":"Someone","added":"2026-12-13T12:00:00Z","file":"$file","bytes":$bytes,"sha256":"$sha"}"""
-        val index = parseCommunityIndex("""{"format":"catsloverscut-community","version":2,"items":[
+        val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[
             ${item("night-sky", "themes/night-sky/night-sky.json")},
             ${item("wrong-type", "themes/wrong-type/wrong-type.xml")},
             ${item("outside", "themes/other/outside.json")},

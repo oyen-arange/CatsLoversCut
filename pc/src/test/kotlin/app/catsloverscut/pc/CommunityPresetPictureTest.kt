@@ -59,7 +59,7 @@ class CommunityPresetPictureTest {
         val red = redFade.toByteArray()
         val blue = blueSlide.toByteArray()
         val bogusHits = AtomicInteger()
-        val index = """{"format":"catsloverscut-community","version":2,"items":[${item("red-fade", red, "presets/red-fade/thumb.webp")},${item("blue-slide", blue, "../../outside.webp")}]}"""
+        val index = """{"format":"absentmotion-community","version":2,"items":[${item("red-fade", red, "presets/red-fade/thumb.webp")},${item("blue-slide", blue, "../../outside.webp")}]}"""
         val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0)
         fun serve(path: String, body: () -> ByteArray) = server.createContext(path) { ex ->
             val bytes = body()

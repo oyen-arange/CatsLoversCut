@@ -62,7 +62,7 @@ class CommunityEffectTilesDeskTest {
         fun content(id: String, name: String, pictures: Boolean) = JSONObject().put("id", "tester.$id").put("name", name).put("version", 1).apply {
             if (pictures) put("thumbnail", "effects/tint-pack/thumbs/$id.webp").put("hero", "effects/tint-pack/thumbs/$id.hero.webp")
         }
-        val index = JSONObject().put("format", "catsloverscut-community").put("version", 2).put("items", JSONArray()
+        val index = JSONObject().put("format", "absentmotion-community").put("version", 2).put("items", JSONArray()
             .put(item("tint-pack", "Tint Pack", withPictures, JSONArray().put(content("warm", "Warm", true)).put(content("cool", "Cool", true))))
             .put(item("old-pack", "Old Pack", older, JSONArray().put(content("plain", "Plain", false))))).toString()
         val files = mapOf("index.json" to index.toByteArray(), "effects/tint-pack/tint-pack.abmfx" to withPictures, "effects/old-pack/old-pack.abmfx" to older,

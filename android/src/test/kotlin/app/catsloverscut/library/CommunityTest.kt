@@ -20,7 +20,7 @@ class CommunityTest {
 
     @Test fun releaseAssetsAreOptionalPlainFileNames() {
         fun item(field: String) = parseCommunityIndex("""
-            {"format":"catsloverscut-community","version":2,"items":[
+            {"format":"absentmotion-community","version":2,"items":[
             {"kind":"effect","name":"fun-pack","file":"effects/fun-pack/fun-pack.abmfx","bytes":42,"sha256":"$shaA"$field}
             ]}
         """.trimIndent(), 52).items.single()
@@ -95,7 +95,7 @@ class CommunityTest {
     @Test fun parseCommunityIndexReadsValidItemsAndIgnoresUnknownKind() {
         val json = """
             {
-              "format": "catsloverscut-community",
+              "format": "absentmotion-community",
               "version": 2,
               "items": [
                 {
@@ -173,7 +173,7 @@ class CommunityTest {
             """{"kind":"effect","name":"$name","title":"Glow","creator":"Alice","description":"Soft colour","tags":["light"],"file":"effects/$name/item.$extension","bytes":$bytes,"sha256":"$shaA","added":"2026-04-03","thumbnail":"../ignored.webp"}"""
         val entries = listOf(item("glow", "abmfx", 512 * 1024), item("light", "json", 230),
             item("xml", "xml", 1024), item("large", "abmfx", 512 * 1024 + 1))
-        val items = parseCommunityIndex("""{"format":"catsloverscut-community","version":2,"items":[${entries.joinToString()}]}""", 52).items
+        val items = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[${entries.joinToString()}]}""", 52).items
         assertEquals(listOf("glow", "light"), items.map { it.name })
         val effect = items.first()
         assertEquals(CommunityKind.Effect, effect.kind)
@@ -190,7 +190,7 @@ class CommunityTest {
         fun item(name: String, bytes: Int, official: Boolean) =
             """{"kind":"effect","name":"$name","title":"Pack","file":"effects/$name/$name.abmfx","bytes":$bytes,"sha256":"$shaA","official":$official,""" +
                 """"contents":[{"id":"maker.one","name":"One","version":1},{"id":"maker.two","name":"Two","version":2}]}"""
-        val items = parseCommunityIndex("""{"format":"catsloverscut-community","version":2,"items":[${item("big", 2 shl 20, true)},${item("plain", 2 shl 20, false)}]}""", 60).items
+        val items = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[${item("big", 2 shl 20, true)},${item("plain", 2 shl 20, false)}]}""", 60).items
         val pack = items.single()
         assertTrue(pack.official)
         fun added(key: String, version: Long) = app.catsloverscut.effects.EffectDefinition("user.$key", key, key, "color", "", emptyList(), addedVersion = version)
@@ -209,7 +209,7 @@ class CommunityTest {
             pack("without-contents", 0, entry("bob.glow", "1.5"), entry("bob.glow", "2", "")),
             pack("future", 53, entry("alice.shadow", "1")),
         )
-        val index = parseCommunityIndex("""{"format":"catsloverscut-community","version":2,"items":[${packs.joinToString()}]}""", 52)
+        val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[${packs.joinToString()}]}""", 52)
         assertEquals(listOf("old-colour", "both", "without-contents"), index.items.map { it.name })
         assertEquals("Alice", index.items[1].creator)
         assertEquals("CC BY", index.items[1].credit)
@@ -231,7 +231,7 @@ class CommunityTest {
             pack("a", entry("p.u1"), entry("p.u2")),
             pack("b", entry("p.u2"), entry("p.u3")),
         )
-        val index = parseCommunityIndex("""{"format":"catsloverscut-community","version":2,"items":[${packs.joinToString()}]}""", 52)
+        val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[${packs.joinToString()}]}""", 52)
         val u1 = AddedEffectUse("user.p.u1", "U1", 1, null)
         val u2 = AddedEffectUse("user.p.u2", "U2", 1, null)
         val u3 = AddedEffectUse("user.p.u3", "U3", 1, null)
@@ -242,7 +242,7 @@ class CommunityTest {
     }
 
     @Test fun packEffectsThatNeedANewerAppAreLeftOutOfTheListAndTheInstall() {
-        val index = parseCommunityIndex("""{"format":"catsloverscut-community","version":2,"items":[{"kind":"effect","name":"toji-motion","official":true,""" +
+        val index = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[{"kind":"effect","name":"toji-motion","official":true,""" +
             """"file":"effects/toji-motion/toji-motion.abmfx","bytes":20,"sha256":"$shaA","minVersion":61,"contents":[""" +
             """{"id":"toji-motion.glow","name":"Glow","version":1},{"id":"toji-motion.blur","name":"Blur","version":1,"minVersion":62},""" +
             """{"id":"toji-motion.passes","name":"Passes","version":1,"minVersion":63}]}]}""", 62)
@@ -262,7 +262,7 @@ class CommunityTest {
             .put("contents", org.json.JSONArray(listOf("one", "two").map { org.json.JSONObject().put("id", "maker.$it").put("name", it).put("version", 1) }))
         val packs = listOf(pack("covered", mapOf("cover" to "maker.two")), pack("pictured", mapOf("thumbnail" to "effects/pictured/thumb.webp")),
             pack("unknown", mapOf("cover" to "maker.nine", "thumbnail" to "../x.webp")))
-        val items = parseCommunityIndex(org.json.JSONObject().put("format", "catsloverscut-community").put("version", 2).put("items", org.json.JSONArray(packs)).toString(), 60).items
+        val items = parseCommunityIndex(org.json.JSONObject().put("format", "absentmotion-community").put("version", 2).put("items", org.json.JSONArray(packs)).toString(), 60).items
         assertEquals(listOf("maker.two", "maker.one", "maker.one"), items.map { it.coverContent()?.id })
         assertEquals(listOf(null, "effects/pictured/thumb.webp", null), items.map { it.thumbnail })
         assertNull(items.last().cover)
@@ -298,7 +298,7 @@ class CommunityTest {
         }
         try {
             val contents = listOf("fast", "slow").map { org.json.JSONObject().put("id", "maker.$it").put("name", it).put("version", 1).put("thumbnail", "effects/pack/$it.webp") }
-            val item = parseCommunityIndex(org.json.JSONObject().put("format", "catsloverscut-community").put("version", 2).put("items", org.json.JSONArray(listOf(
+            val item = parseCommunityIndex(org.json.JSONObject().put("format", "absentmotion-community").put("version", 2).put("items", org.json.JSONArray(listOf(
                 org.json.JSONObject().put("kind", "effect").put("name", "pack").put("file", "effects/pack/pack.abmfx").put("bytes", 20).put("sha256", shaA)
                     .put("contents", org.json.JSONArray(contents))))).toString(), 60).items.single()
             val calls = java.util.concurrent.atomic.AtomicInteger()
@@ -329,7 +329,7 @@ class CommunityTest {
             entry("effects/other/thumbs/glow.webp", "$folder/glow.png"),
             entry("$folder/../glow.webp", 42),
         )
-        val item = parseCommunityIndex("""{"format":"catsloverscut-community","version":2,"items":[
+        val item = parseCommunityIndex("""{"format":"absentmotion-community","version":2,"items":[
             {"kind":"effect","name":"glow-pack","file":"effects/glow-pack/glow-pack.abmfx","bytes":20,"sha256":"$shaA","contents":[${entries.joinToString()}]}]}""", 52).items.single()
         assertEquals(CommunityEffectContent("alice.glow", "Glow", 1, "$folder/glow.webp", "$folder/glow.hero.webp"), item.contents[0])
         assertEquals(listOf(null to null, null to null), item.contents.drop(1).map { it.thumbnail to it.hero })
@@ -355,7 +355,7 @@ class CommunityTest {
         val tagsJson = (1..12).joinToString(",") { "\"tag-${"x".repeat(40)}-$it\"" }
         val json = """
             {
-              "format": "catsloverscut-community",
+              "format": "absentmotion-community",
               "version": 2,
               "items": [
                 {
@@ -477,7 +477,7 @@ class CommunityTest {
     }
 
     @Test fun parseCommunityIndexMarksVersion3TooNew() {
-        val json = """{"format":"catsloverscut-community","version":3,"items":[]}"""
+        val json = """{"format":"absentmotion-community","version":3,"items":[]}"""
         val index = parseCommunityIndex(json, 52)
         assertTrue(index.tooNew)
         assertTrue(index.items.isEmpty())
@@ -518,11 +518,11 @@ class CommunityTest {
     @Test fun aRepeatedKindAndNameIsListedOnce() {
         fun entry(kind: String, name: String, title: String) =
             """{"kind":"$kind","name":"$name","title":"$title","file":"${kind}s/$name/$name.${if (kind == "preset") "xml" else "absproj"}","bytes":10,"sha256":"$shaA"}"""
-        val json = """{"format":"catsloverscut-community","version":2,"items":[${entry("preset", "glow", "First")},${entry("preset", "glow", "Copy")},${entry("bundle", "glow", "Bundle")}]}"""
+        val json = """{"format":"absentmotion-community","version":2,"items":[${entry("preset", "glow", "First")},${entry("preset", "glow", "Copy")},${entry("bundle", "glow", "Bundle")}]}"""
         val items = parseCommunityIndex(json, 52).items
         assertEquals(listOf("First", "Bundle"), items.map { it.title })
         val misplaced = entry("preset", "glow", "Misplaced").replace("presets/glow/", "presets/glow-copy/")
-        val valid = """{"format":"catsloverscut-community","version":2,"items":[$misplaced,${entry("preset", "glow", "First")}]}"""
+        val valid = """{"format":"absentmotion-community","version":2,"items":[$misplaced,${entry("preset", "glow", "First")}]}"""
         assertEquals(listOf("First"), parseCommunityIndex(valid, 52).items.map { it.title })
     }
 

@@ -19,7 +19,7 @@ class PackUpdatesTest {
         val sha1 = "a".repeat(64)
         val sha2 = "b".repeat(64)
         val packs = """{"packs":{"toji-motion":"$sha2"}}"""
-        val index = """{"format":"catsloverscut-community","version":2,"items":[{"kind":"effect","name":"toji-motion","title":"Toji Motion","official":true,""" +
+        val index = """{"format":"absentmotion-community","version":2,"items":[{"kind":"effect","name":"toji-motion","title":"Toji Motion","official":true,""" +
             """"file":"effects/toji-motion/toji-motion.abmfx","bytes":100,"sha256":"$sha2","contents":[""" +
             """{"id":"toji-motion.glow","name":"Glow","version":1},{"id":"toji-motion.wave","name":"Wave","version":2},{"id":"toji-motion.new","name":"New","version":1},""" +
             """{"id":"toji-motion.later","name":"Later","version":1,"minVersion":${app.catsloverscut.BuildConfig.VERSION_CODE + 1}}]}]}"""

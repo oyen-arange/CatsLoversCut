@@ -904,7 +904,7 @@ When Settings > Editor > Emoji Style is set to Android, text layers draw emoji w
 
 ### Google Fonts
 
-AbsentMotion contains 50 font families that work without a network connection, and offers 100 more that the
+CatsLoversCut contains 50 font families that work without a network connection, and offers 100 more that the
 app downloads from Google's font servers (`fonts.googleapis.com`, `fonts.gstatic.com`) when a user picks one. A downloaded
 family keeps its own licence: the SIL Open Font License 1.1, the Apache License 2.0 or the Ubuntu Font Licence 1.0, as stated
 for that family at https://fonts.google.com/. Text a user sets in any of these fonts belongs to the user.

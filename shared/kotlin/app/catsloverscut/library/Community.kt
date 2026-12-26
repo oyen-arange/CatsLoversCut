@@ -68,7 +68,7 @@ private val PATH_REGEX = Regex("^[A-Za-z0-9._/-]+$")
 
 internal object CommunitySource : UpdateSource {
     private const val HOST = "raw.githubusercontent.com"
-    private val PREFIX = "/${COMMUNITY_OWNER.lowercase(Locale.ROOT)}/catsloverscut-community/main/"
+    private val PREFIX = "/${COMMUNITY_OWNER.lowercase(Locale.ROOT)}/absentmotion-community/main/"
 
     override val releases: String = COMMUNITY_RAW
 
@@ -95,7 +95,7 @@ internal object CommunitySource : UpdateSource {
 }
 
 internal object CommunityReleaseSource : UpdateSource {
-    private val repository = "$COMMUNITY_OWNER/CatsLoversCut-Community"
+    private val repository = "$COMMUNITY_OWNER/AbsentMotion-Community"
     private val releasePath = "/$repository/releases/download/$COMMUNITY_RELEASE/"
     override val releases = "https://api.github.com/repos/$repository/releases/tags/$COMMUNITY_RELEASE"
 
@@ -303,7 +303,7 @@ fun parseCommunityIndex(text: String, versionCode: Int): CommunityIndex {
     val root = JSONObject(text)
     val format = root.optString("format", "")
     val version = root.optInt("version", -1)
-    if (format != "catsloverscut-community" || version != 2) {
+    if (format != "absentmotion-community" || version != 2) {
         return CommunityIndex(emptyList(), tooNew = true)
     }
     val arr = root.optJSONArray("items") ?: return CommunityIndex(emptyList())
