@@ -65,7 +65,7 @@ public class ToolPack {
     }
 
     static String listing(TreeMap<String, byte[]> files) throws Exception {
-        StringBuilder text = new StringBuilder("CatsLoversCut tool v2\n");
+        StringBuilder text = new StringBuilder("AbsentMotion tool v2\n");
         for (var e : files.entrySet()) {
             if (e.getKey().equals("signature.json")) continue;
             text.append(e.getKey()).append('\t').append(e.getValue().length).append('\t')
