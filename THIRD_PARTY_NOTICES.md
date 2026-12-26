@@ -1,5 +1,9 @@
 # Third-party notices
 
+> **CatsLoversCut fork note:** CatsLoversCut (CLC) is a rebranded fork of AbsentMotion. This third-party notices list is
+> inherited from upstream AbsentMotion; references to AbsentMotion below describe the upstream project, its copyright
+> holders and its bundled components.
+
 AbsentMotion 5.5 and later is licensed under the Apache License 2.0 (see `LICENSE` and `NOTICE`); 5.0 to 5.4.6 were released
 under the GNU General Public License, version 3, and stay under it, and 4.x and earlier under the Apache License 2.0. It
 contains, links against, bundles or downloads the third-party software listed below. Each entry names the component, the version the build used
@@ -816,7 +820,7 @@ descriptions of the format. No code from these projects is in AbsentMotion; they
 
 ### Beat and onset detection algorithms
 
-The beat marker and Beat Link detector (`shared/kotlin/app/absentmotion/audio/Beats.kt`) implements a Kotlin port of the
+The beat marker and Beat Link detector (`shared/kotlin/app/catsloverscut/audio/Beats.kt`) implements a Kotlin port of the
 SuperFlux onset detection function and the librosa tempogram and dynamic-programming beat tracker:
 
 - **librosa** (https://github.com/librosa/librosa), ISC License:
@@ -846,7 +850,7 @@ SuperFlux onset detection function and the librosa tempogram and dynamic-program
 
 ### Time Slice effect references (no code included)
 
-The Time Slice effect (`shared/cpp/styles.cpp`, `shared/kotlin/app/absentmotion/model/FeedbackTrail.kt`) was written for
+The Time Slice effect (`shared/cpp/styles.cpp`, `shared/kotlin/app/catsloverscut/model/FeedbackTrail.kt`) was written for
 AbsentMotion. It redraws the layer at an earlier or later moment inside each strip or ring instead of reading pixels out of
 a frame buffer, so no code from these projects could be reused; they are named because their behaviour was studied:
 

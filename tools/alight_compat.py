@@ -51,7 +51,7 @@ def build():
         "",
         "## Importing an Alight Motion project",
         "",
-        "Export the project from Alight Motion as XML and open it in AbsentMotion. After the import, AbsentMotion shows a report that lists every effect it could not convert, how many layers use it, and any missing media, so nothing is dropped without you knowing.",
+        "Export the project from Alight Motion as XML and open it in CatsLoversCut. After the import, CatsLoversCut shows a report that lists every effect it could not convert, how many layers use it, and any missing media, so nothing is dropped without you knowing.",
         "",
         "## In short",
         "",
@@ -65,7 +65,7 @@ def build():
         "",
         "## Every Alight effect",
         "",
-        "| Alight effect | In AbsentMotion | Result |",
+        "| Alight effect | In CatsLoversCut | Result |",
         "|---|---|---|",
     ]
     lines += ["| %s | %s | %s |" % (t[2], t[3], t[4]) for t in table]

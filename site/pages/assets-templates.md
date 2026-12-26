@@ -4,7 +4,7 @@ group: Create
 order: 9
 summary: Reuse your best work: save layers as assets, start from templates and keep your favorite looks as presets.
 ---
-AbsentMotion has three ways to reuse work. They differ in what they keep.
+CatsLoversCut has three ways to reuse work. They differ in what they keep.
 
 | | Keeps | Used from |
 |---|---|---|

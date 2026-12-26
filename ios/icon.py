@@ -9,7 +9,7 @@ import make_icon as m
 SIZE = 1024
 VIEW = 84.0
 DARK = "#1C1C1E"
-OUT = os.path.join(HERE, "App", "AbsentMotion", "Assets.xcassets", "AppIcon.appiconset")
+OUT = os.path.join(HERE, "App", "CatsLoversCut", "Assets.xcassets", "AppIcon.appiconset")
 
 
 def glyph():

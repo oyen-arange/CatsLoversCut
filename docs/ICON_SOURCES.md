@@ -1,6 +1,6 @@
 # Icon sources
 
-Every icon in AbsentMotion is either taken from an open icon set whose licence allows redistribution, or drawn for this
+Every icon in CatsLoversCut is either taken from an open icon set whose licence allows redistribution, or drawn for this
 project. Nothing is copied or traced from another app. This file is the single list of where each icon comes from; the
 third-party notices file is generated from it.
 
@@ -15,6 +15,7 @@ third-party notices file is generated from it.
   `googlechrome`, `apple`, `linux`, `ios`).
 - **Material Symbols** (https://github.com/google/material-design-icons, Apache-2.0): none are used.
 - **Own drawing**: made for AbsentMotion from circles, lines, rectangles and arcs; Apache-2.0 like the rest of the code (GPL-3.0 in 5.0 to 5.4.6).
+- **CatsLoversCut logo** (`tools/icon/CatsLoversCut.webp`): supplied by the CatsLoversCut project owner for the rebrand; used for the app icons, launcher icon, notification icon, website, store listing and social cards.
 - **Toji Motion logo** (`shared/assets/effect-packs/toji-motion.png`): the modder Toji Motion's own logo, shown only on the tile of
   their effect pack in More Effects to name it; supplied by the project owner for that use.
 - AE Studio, AE Compositor and AE Classic pictures (shared/assets/effect-packs/studio-fx.png, compositor-fx.png, classic-fx.png): each pack's cover effect rendered on the CC0 effect thumbnail photographs listed in THIRD_PARTY_NOTICES.md (section 4, "Effect thumbnail photos").
@@ -29,9 +30,15 @@ strokes depending on the icon). Where the Notes column says "scaled" or "mirrore
 centre or flipped left to right; nothing else about the geometry was changed. "Moved" means shifted to sit inside the icon's
 own viewport (for example a 32 dp speaker). The path strings themselves live in the `*Icons.kt` files.
 
-The launcher icon is an own drawing, made by `tools/icon/make_icon.py` (source of the mark: `tools/icon/mark.svg`). The same
-script draws the rounded app icons (corners at 22% of the size, like the logo inside the app) for Windows, the site, the store
-listing and the README; the macOS and Linux icons keep their own padded frame.
+The launcher icon uses the CatsLoversCut logo supplied by the project owner (`tools/icon/CatsLoversCut.webp`). The same
+script, `tools/icon/make_icon.py`, extracts the cat-and-scissors mark and resizes the logo for the Android adaptive and
+notification icons, the rounded app icons (corners at 22% of the size, like the logo inside the app) for Windows, macOS,
+Linux, the site, the store listing and the README, the iOS icon set, and the social cards.
+
+Visible app-name text in these existing product shots was changed from AbsentMotion to CatsLoversCut for this fork, keeping
+the original screenshots and their Roboto text: `site/assets/img/home-screen.webp`, `tools-tab.webp`,
+`settings-drawer.webp`, their copies under `shared/assets/help/assets/img/`, and
+`fastlane/metadata/android/en-US/images/phoneScreenshots/{1,2,4}.png`.
 
 ## Counts
 
@@ -50,9 +57,9 @@ listing and the README; the macOS and Linux icons keep their own padded frame.
 
 | File | What | Source | Licence |
 | --- | --- | --- | --- |
-| `android/src/main/res/drawable/ic_launcher_foreground.xml` | adaptive icon mark | own drawing (`tools/icon/make_icon.py`) | Apache-2.0 (own) |
-| `android/src/main/res/drawable/ic_launcher_background.xml` | flat colour #FF5A36 | own | Apache-2.0 (own) |
-| `tools/icon/mark.svg` | the mark on its background | own drawing | Apache-2.0 (own) |
+| `android/src/main/res/mipmap-*/ic_launcher_foreground.png` | adaptive icon mark | CatsLoversCut project logo (`tools/icon/make_icon.py`) | CatsLoversCut project logo |
+| `android/src/main/res/drawable/ic_launcher_background.xml` | flat colour #141C27 | own | Apache-2.0 (own) |
+| `tools/icon/CatsLoversCut.webp` | the app logo on its background | CatsLoversCut project logo | CatsLoversCut project logo |
 
 ## Icons
 

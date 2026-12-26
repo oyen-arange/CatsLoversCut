@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to AbsentMotion are listed here, newest first. The format follows
+All notable changes to CatsLoversCut are listed here, newest first. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions use `major.minor.patch`.
 
 Versions before 2.0.0 were never published or numbered. The entry for 1.0.0 stands for the feature set as it stood on
@@ -425,7 +425,7 @@ Join the Discord here if you have any recommendations for the 6.0 update or bugs
 
 ### Added
 - Speed panel: Shrink end to playhead and Stretch end to playhead buttons under the speed ruler change the layer's length to the playhead and speed its content up or down to fit, keeping keyframes, speed ramps, time remap and group timing in step (one Undo step). Contributed by [krutkrutaya](https://github.com/krutkrutaya).
-- Building from source: `-PamTest=true` builds a test copy (`app.absentmotion.test`, AbsentMotion Test) that installs next to the normal app with its own data.
+- Building from source: `-PamTest=true` builds a test copy (`app.catsloverscut.test`, CatsLoversCut Test) that installs next to the normal app with its own data.
 
 ### Changed
 - Opacity & Blend: blend categories open and close smoothly, and the arrow turns instead of jumping.

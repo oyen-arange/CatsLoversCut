@@ -1,6 +1,6 @@
 package android.content.res
 
-import app.absentmotion.desk.Strings
+import app.catsloverscut.desk.Strings
 
 object Resources {
     fun getString(id: Int): String = Strings.get(id)

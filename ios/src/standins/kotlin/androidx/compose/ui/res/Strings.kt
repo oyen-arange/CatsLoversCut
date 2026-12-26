@@ -1,7 +1,7 @@
 package androidx.compose.ui.res
 
 import androidx.compose.runtime.Composable
-import app.absentmotion.ios.Strings
+import app.catsloverscut.ios.Strings
 
 @Composable
 fun stringResource(id: Int): String = Strings.get(id)

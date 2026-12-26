@@ -1,7 +1,7 @@
-ABSENTMOTION: LICENCES AND NOTICES
-==================================
+CATSLOVERSCUT: LICENCES AND NOTICES
+===================================
 
-AbsentMotion is free and open source, licensed under the Apache License, Version 2.0 (the first part below). It includes and uses third-party software and icons under their own licences, which follow. This page is generated from the files LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and docs/ICON_SOURCES.md of the source code, https://github.com/Comett1225/AbsentMotion.
+CatsLoversCut is free and open source, licensed under the Apache License, Version 2.0 (the first part below). It includes and uses third-party software and icons under their own licences, which follow. This page is generated from the files LICENSE, NOTICE, THIRD_PARTY_NOTICES.md and docs/ICON_SOURCES.md of the source code, https://github.com/Comett1225/AbsentMotion.
 
 APACHE LICENSE 2.0
 ==================
@@ -220,6 +220,8 @@ Anyone who redistributes AbsentMotion or builds on it must keep this NOTICE file
 
 THIRD-PARTY NOTICES
 ===================
+
+> CatsLoversCut fork note: CatsLoversCut (CLC) is a rebranded fork of AbsentMotion. This third-party notices list is > inherited from upstream AbsentMotion; references to AbsentMotion below describe the upstream project, its copyright > holders and its bundled components.
 
 AbsentMotion 5.5 and later is licensed under the Apache License 2.0 (see LICENSE and NOTICE); 5.0 to 5.4.6 were released under the GNU General Public License, version 3, and stay under it, and 4.x and earlier under the Apache License 2.0. It contains, links against, bundles or downloads the third-party software listed below. Each entry names the component, the version the build used on 2026-10-18 (AbsentMotion 2.1.0), its licence, its copyright line, where to find it and where AbsentMotion uses it. Copyright lines are copied from the licence files that ship with the vendored or checked-out sources; where AbsentMotion has no such file the entry says "see upstream" instead of guessing.
 
@@ -857,7 +859,7 @@ The importer for Adobe Animate .fla and XFL files (compat/FlaImport.kt) was writ
 Beat and onset detection algorithms
 -----------------------------------
 
-The beat marker and Beat Link detector (shared/kotlin/app/absentmotion/audio/Beats.kt) implements a Kotlin port of the SuperFlux onset detection function and the librosa tempogram and dynamic-programming beat tracker:
+The beat marker and Beat Link detector (shared/kotlin/app/catsloverscut/audio/Beats.kt) implements a Kotlin port of the SuperFlux onset detection function and the librosa tempogram and dynamic-programming beat tracker:
 
 - librosa (https://github.com/librosa/librosa), ISC License: Copyright (c) 2013--2026, librosa development team. Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies. THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 - SuperFlux (https://github.com/CPJKU/SuperFlux), BSD-2-Clause License: Copyright (c) 2012 - 2014 Sebastian Böck. All rights reserved. Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met: (1) Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer; (2) Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution. THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
@@ -865,7 +867,7 @@ The beat marker and Beat Link detector (shared/kotlin/app/absentmotion/audio/Bea
 Time Slice effect references (no code included)
 -----------------------------------------------
 
-The Time Slice effect (shared/cpp/styles.cpp, shared/kotlin/app/absentmotion/model/FeedbackTrail.kt) was written for AbsentMotion. It redraws the layer at an earlier or later moment inside each strip or ring instead of reading pixels out of a frame buffer, so no code from these projects could be reused; they are named because their behaviour was studied:
+The Time Slice effect (shared/cpp/styles.cpp, shared/kotlin/app/catsloverscut/model/FeedbackTrail.kt) was written for AbsentMotion. It redraws the layer at an earlier or later moment inside each strip or ring instead of reading pixels out of a frame buffer, so no code from these projects could be reused; they are named because their behaviour was studied:
 
 - ofxSlitScan, Copyright (c) 2010, 2011 James George, MIT licence, https://github.com/obviousjim/ofxSlitScan (a time delay that grows across the frame, each part of the picture showing an older frame from the history).
 - openfx-misc SlitScan, Copyright (C) 2013-2018 INRIA, GNU GPL 2.0 or later, https://github.com/NatronGitHub/openfx-misc (horizontal and vertical retime ramps with an offset per pixel row or column).
@@ -4282,13 +4284,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 ICON SOURCES
 ============
 
-Every icon in AbsentMotion is either taken from an open icon set whose licence allows redistribution, or drawn for this project. Nothing is copied or traced from another app. This file is the single list of where each icon comes from; the third-party notices file is generated from it.
+Every icon in CatsLoversCut is either taken from an open icon set whose licence allows redistribution, or drawn for this project. Nothing is copied or traced from another app. This file is the single list of where each icon comes from; the third-party notices file is generated from it.
 
 - Lucide (https://lucide.dev, https://github.com/lucide-icons/lucide), ISC licence, version 1.59.0 (SVG files at https://cdn.jsdelivr.net/npm/lucide-static@1.59.0/icons/<name>.svg, pages at https://lucide.dev/icons/<name>). Lucide's licence file marks a few icons as derived from Feather (https://github.com/feathericons/feather); those are also under the MIT licence below, so both notices apply to them. The Licence column says "ISC and MIT (Feather)" for those.
 - Tabler Icons (https://tabler.io/icons, https://github.com/tabler/tabler-icons), MIT licence, version 3.31.0 (SVG files at https://cdn.jsdelivr.net/npm/@tabler/icons@3.31.0/icons/outline/<name>.svg). Used the same way as the Lucide shapes.
 - Simple Icons (https://simpleicons.org, https://github.com/simple-icons/simple-icons), CC0-1.0: the Discord logo (used as Discord publishes it, to link to the project's Discord server) and the website download-list platform logos (android, googlechrome, apple, linux, ios).
 - Material Symbols (https://github.com/google/material-design-icons, Apache-2.0): none are used.
 - Own drawing: made for AbsentMotion from circles, lines, rectangles and arcs; Apache-2.0 like the rest of the code (GPL-3.0 in 5.0 to 5.4.6).
+- CatsLoversCut logo (tools/icon/CatsLoversCut.webp): supplied by the CatsLoversCut project owner for the rebrand; used for the app icons, launcher icon, notification icon, website, store listing and social cards.
 - Toji Motion logo (shared/assets/effect-packs/toji-motion.png): the modder Toji Motion's own logo, shown only on the tile of their effect pack in More Effects to name it; supplied by the project owner for that use.
 - AE Studio, AE Compositor and AE Classic pictures (shared/assets/effect-packs/studio-fx.png, compositor-fx.png, classic-fx.png): each pack's cover effect rendered on the CC0 effect thumbnail photographs listed in THIRD_PARTY_NOTICES.md (section 4, "Effect thumbnail photos").
 - AE pack icon (shared/assets/effect-packs/ae.png): own drawing made for AbsentMotion from geometric shapes and gradients; Apache-2.0 like the rest of the code.
@@ -4297,7 +4300,9 @@ Every icon in AbsentMotion is either taken from an open icon set whose licence a
 
 How the Lucide shapes were used: the SVG shapes (path, circle, rect, line) were joined into one path-data string on the same 24 unit grid, written with absolute commands, and tinted and stroked by the app (round caps and joins, 1.2 to 2.5 dp strokes depending on the icon). Where the Notes column says "scaled" or "mirrored" the shape was scaled about the grid centre or flipped left to right; nothing else about the geometry was changed. "Moved" means shifted to sit inside the icon's own viewport (for example a 32 dp speaker). The path strings themselves live in the *Icons.kt files.
 
-The launcher icon is an own drawing, made by tools/icon/make_icon.py (source of the mark: tools/icon/mark.svg). The same script draws the rounded app icons (corners at 22% of the size, like the logo inside the app) for Windows, the site, the store listing and the README; the macOS and Linux icons keep their own padded frame.
+The launcher icon uses the CatsLoversCut logo supplied by the project owner (tools/icon/CatsLoversCut.webp). The same script, tools/icon/make_icon.py, extracts the cat-and-scissors mark and resizes the logo for the Android adaptive and notification icons, the rounded app icons (corners at 22% of the size, like the logo inside the app) for Windows, macOS, Linux, the site, the store listing and the README, the iOS icon set, and the social cards.
+
+Visible app-name text in these existing product shots was changed from AbsentMotion to CatsLoversCut for this fork, keeping the original screenshots and their Roboto text: site/assets/img/home-screen.webp, tools-tab.webp, settings-drawer.webp, their copies under shared/assets/help/assets/img/, and fastlane/metadata/android/en-US/images/phoneScreenshots/{1,2,4}.png.
 
 COUNTS
 ------
@@ -4314,9 +4319,9 @@ COUNTS
 LAUNCHER ICON
 -------------
 
-- adaptive icon mark (own drawing (tools/icon/make_icon.py)) - Apache-2.0 (own) - android/src/main/res/drawable/ic_launcher_foreground.xml
-- flat colour #FF5A36 (own) - Apache-2.0 (own) - android/src/main/res/drawable/ic_launcher_background.xml
-- the mark on its background (own drawing) - Apache-2.0 (own) - tools/icon/mark.svg
+- adaptive icon mark (CatsLoversCut project logo (tools/icon/make_icon.py)) - CatsLoversCut project logo - android/src/main/res/mipmap-*/ic_launcher_foreground.png
+- flat colour #141C27 (own) - Apache-2.0 (own) - android/src/main/res/drawable/ic_launcher_background.xml
+- the app logo on its background (CatsLoversCut project logo) - CatsLoversCut project logo - tools/icon/CatsLoversCut.webp
 
 ICONS
 -----

@@ -4,7 +4,7 @@ Which Alight Motion effects and blending modes come across when you import an Al
 
 ## Importing an Alight Motion project
 
-Export the project from Alight Motion as XML and open it in AbsentMotion. After the import, AbsentMotion shows a report that lists every effect it could not convert, how many layers use it, and any missing media, so nothing is dropped without you knowing.
+Export the project from Alight Motion as XML and open it in CatsLoversCut. After the import, CatsLoversCut shows a report that lists every effect it could not convert, how many layers use it, and any missing media, so nothing is dropped without you knowing.
 
 ## In short
 
@@ -18,7 +18,7 @@ Something imports wrong? [Send the project as an Import problem](https://github.
 
 ## Every Alight effect
 
-| Alight effect | In AbsentMotion | Result |
+| Alight effect | In CatsLoversCut | Result |
 |---|---|---|
 | 360º Reorient Sphere | 360º Reorient Sphere | Same look |
 | 360º Viewer | 360º Viewer | Same look |
